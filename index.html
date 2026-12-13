@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="A portfolio demo of retrieval-augmented drafting for first-contact seller support.">
+  <meta name="theme-color" content="#f5f6f8">
+  <title>First Contact Resolution | FCR Studio</title>
+  <link rel="stylesheet" href="./styles.css">
+  <script type="module" src="./app.mjs"></script>
+</head>
+<body>
+  <header class="top">
+    <div class="shell top-content">
+      <a class="brand" href="./"><span class="brand-icon" data-icon="stack"></span>FCR Studio</a>
+      <details class="about">
+        <summary><span data-icon="info"></span> About the demo</summary>
+        <div class="about-pop">
+          <strong>Independent portfolio project</strong>
+          <p>Seller messages and past replies are fictional. The knowledge base uses public Amazon seller guidance for the US marketplace.</p>
+          <p>The hosted demo ranks the corpus in your browser and composes a draft from the best matches. The repository also includes an optional LLM mode that uses retrieved examples as few-shot context.</p>
+          <p>Review takes place in this tab. The demo has no email delivery.</p>
+        </div>
+      </details>
+    </div>
+  </header>
+  <main class="shell">
+    <section class="hero">
+      <div class="hero-copy">
+        <p class="hero-kicker">SELLER SUPPORT <span></span> PORTFOLIO POC</p>
+        <h1>First Contact<br class="hero-break"> Resolution</h1>
+        <p>Turn a seller’s first email into a grounded reply for an associate to review.</p>
+      </div>
+      <ol class="workflow" aria-label="Drafting workflow">
+        <li><span class="workflow-icon" data-icon="mail"></span><span><strong>Read the contact</strong><small>Start with the seller’s first email</small></span></li>
+        <li><span class="workflow-icon" data-icon="search"></span><span><strong>Retrieve context</strong><small>Public help articles and similar replies</small></span></li>
+        <li><span class="workflow-icon" data-icon="check"></span><span><strong>Review the draft</strong><small>Inspect the evidence and edit the reply</small></span></li>
+      </ol>
+    </section>
+
+    <div class="workbench">
+      <aside class="inbox panel" aria-labelledby="inbox-title">
+        <div class="inbox-head">
+          <div class="section-title"><span data-icon="inbox"></span><h2 id="inbox-title">Demo inbox</h2></div>
+          <button class="icon-button" id="add-contact" type="button" aria-label="Write a custom contact" title="Write a custom contact"><span data-icon="plus"></span></button>
+        </div>
+        <div id="cases" class="case-list"></div>
+        <button class="inbox-custom" id="write-contact" type="button"><span data-icon="edit"></span> Try your own message</button>
+      </aside>
+
+      <section class="workspace" aria-label="Contact workspace">
+        <div class="review-grid">
+          <article class="panel contact">
+            <header class="panel-head">
+              <div class="section-title"><span data-icon="mail"></span><h2>Seller email</h2></div>
+              <span id="case-id" class="badge case-id"></span>
+            </header>
+            <div id="contact-body" class="contact-body"></div>
+          </article>
+
+          <section class="panel draft" aria-labelledby="draft-title">
+            <header class="panel-head">
+              <div class="section-title"><span data-icon="edit"></span><h2 id="draft-title">Reply draft</h2></div>
+              <span id="draft-status" class="badge status" role="status"></span>
+            </header>
+            <div id="draft-body" class="draft-body"></div>
+            <div class="draft-actions">
+              <button type="button" class="button button-primary" id="generate"><span data-icon="spark"></span><span>Generate draft</span></button>
+              <button type="button" class="button button-secondary" id="review" hidden><span data-icon="check"></span><span>Mark reviewed</span></button>
+              <button type="button" class="icon-button copy-button" id="copy" aria-label="Copy seller reply" title="Copy seller reply" hidden><span data-icon="copy"></span></button>
+            </div>
+            <div id="live" class="sr-only" aria-live="polite"></div>
+          </section>
+        </div>
+
+        <section class="panel evidence" aria-labelledby="evidence-title">
+          <header class="panel-head evidence-head">
+            <div class="section-title"><span data-icon="layers"></span><h2 id="evidence-title">Retrieved context</h2></div>
+            <span class="badge evidence-algorithm" title="BM25 lexical relevance ranking, not a confidence score">BM25 retrieval</span>
+          </header>
+          <div id="evidence-controls" class="evidence-controls" aria-label="Retrieved context views" hidden>
+            <button type="button" class="context-tab" id="help-tab" aria-controls="evidence-body" aria-pressed="true"></button>
+            <button type="button" class="context-tab" id="examples-tab" aria-controls="evidence-body" aria-pressed="false"></button>
+          </div>
+          <div id="evidence-body" class="evidence-body"></div>
+        </section>
+      </section>
+    </div>
+    <footer class="footer"><span>Fictional cases · Public US seller guidance</span><span>Independent portfolio demo · Drafts stay in review</span></footer>
+  </main>
+</body>
+</html>
